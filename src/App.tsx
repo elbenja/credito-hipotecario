@@ -26,7 +26,7 @@ import EarlyAccessAdmin from "./pages/admin/early-access"
 import UserManagement from "./pages/admin/user-management"
 import UpdatePassword from "./pages/update-password"
 import SubscriptionPlansManagement from "./pages/admin/subscription-plans"
-import { useEffect } from "react"
+import { lazy, Suspense, useEffect } from "react"
 import { useMortgageDraftStore } from "./store/mortgage/store"
 import { useExchangeRate } from "./hooks/use-exchange-rate"
 import Account from "@/pages/account/Account"
@@ -36,6 +36,8 @@ import HomeRedirect from "./HomeRedirect"
 import Support from "./pages/Support"
 import TestExtraInstallments from "./pages/tests/TestExtraInstallments"
 import EditRental from "./pages/rentals/EditRental"
+// Sección de prototipos: se carga bajo demanda para no engordar el bundle principal
+const Prototypes = lazy(() => import("./prototypes"))
 // const queryClient = new QueryClient({
 //   defaultOptions: {
 //     queries: {
@@ -189,6 +191,7 @@ export default function App () {
                 <Route path="/test" element={<Test />} />
                 <Route path="/test-calculator" element={<TestCalculator />} />
                 <Route path="/test-extra-installments" element={<TestExtraInstallments />} />
+                <Route path="/prototipos/*" element={<Suspense fallback={null}><Prototypes /></Suspense>} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </TooltipProvider>
